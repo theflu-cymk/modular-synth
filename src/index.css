@@ -1,0 +1,218 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-rack-950: #06070a;
+  --color-rack-900: #0a0c11;
+  --color-rack-850: #0e1117;
+  --color-rack-800: #131720;
+  --color-rack-700: #1c2230;
+  --color-rack-600: #2a3242;
+  --color-rack-400: #64748b;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: radial-gradient(1200px 700px at 18% -10%, rgba(99, 102, 241, 0.16), transparent 60%),
+    radial-gradient(900px 600px at 90% 110%, rgba(236, 72, 153, 0.12), transparent 60%),
+    #06070a;
+  color: #e6edf7;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+::selection {
+  background: rgba(129, 140, 248, 0.35);
+}
+
+/* ── React Flow theme ────────────────────────────────────────────────────── */
+.react-flow {
+  --xy-background-color: transparent;
+  --xy-edge-stroke-default: #3b465c;
+  --xy-edge-stroke-selected-default: #a5b4fc;
+  --xy-connectionline-stroke-default: #a78bfa;
+}
+
+.react-flow__attribution {
+  display: none;
+}
+
+.react-flow__node {
+  font-family: var(--font-sans);
+}
+
+.react-flow__handle {
+  border: 1.5px solid rgba(6, 7, 10, 0.9);
+  min-width: 0;
+  min-height: 0;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.react-flow__handle:hover {
+  transform: scale(1.35);
+}
+
+.react-flow__handle.connectingfrom,
+.react-flow__handle.connectingto {
+  box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.25);
+}
+
+.react-flow__edge-path {
+  transition: stroke 160ms ease, stroke-width 160ms ease;
+}
+
+.react-flow__edge:hover .react-flow__edge-path {
+  stroke-width: 3;
+}
+
+.react-flow__selection {
+  background: rgba(129, 140, 248, 0.08);
+  border: 1px dashed rgba(129, 140, 248, 0.6);
+}
+
+.react-flow__node.selected .panel-shell {
+  box-shadow: 0 0 0 1.5px rgba(165, 180, 252, 0.85), 0 22px 60px -20px rgba(0, 0, 0, 0.9);
+}
+
+/* ── Panel shells ────────────────────────────────────────────────────────── */
+.panel-shell {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(168deg, rgba(28, 34, 48, 0.96), rgba(10, 12, 17, 0.98));
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow: 0 18px 50px -24px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+}
+
+.panel-marbles {
+  position: relative;
+  overflow: hidden;
+  color: #27272a;
+  background: linear-gradient(166deg, #f8f8f6 0%, #e6e6e3 55%, #d2d2cf 100%);
+  border: 1px solid rgba(63, 63, 70, 0.6);
+  box-shadow: 0 20px 60px -26px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(63, 63, 70, 0.25);
+}
+
+.panel-marbles::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(24, 24, 27, 0.035) 0 1px,
+    transparent 1px 4px
+  );
+  opacity: 0.5;
+}
+
+.panel-shell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 28%);
+}
+
+.shape-pill {
+  border-radius: 26px;
+}
+.shape-round {
+  border-radius: 20px;
+}
+.shape-notch {
+  border-radius: 8px;
+}
+.shape-rect {
+  border-radius: 12px;
+}
+.shape-tab {
+  border-radius: 6px 6px 14px 14px;
+}
+.shape-chamfer {
+  clip-path: polygon(0 14px, 14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+  border-radius: 0;
+}
+.shape-beam {
+  border-radius: 18px;
+}
+.shape-console {
+  border-radius: 4px;
+}
+
+/* Decorative family marks */
+.etched {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(148, 163, 184, 0.16) 0 1px,
+    transparent 1px 5px
+  );
+}
+
+.drag-bar {
+  cursor: grab;
+  touch-action: none;
+}
+.drag-bar:active {
+  cursor: grabbing;
+}
+
+.scope-grid {
+  background-image: linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+/* ── Scrollbars ──────────────────────────────────────────────────────────── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 116, 139, 0.4) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 999px;
+}
+
+@keyframes edge-dash {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgba(251, 191, 36, 0);
+  }
+}
+
+/* ── Knob ────────────────────────────────────────────────────────────────── */
+.knob-label {
+  font-variant-numeric: tabular-nums;
+}
+
+.glass {
+  background: rgba(13, 17, 24, 0.78);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
